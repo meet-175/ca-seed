@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0E0E10" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('ca-studio:reading-prefs:v1');
+          var prefs = raw ? JSON.parse(raw) : null;
+          var theme = prefs && prefs.readingTheme === 'light' ? 'light' : 'dark';
+          var scale = prefs && prefs.textScale === 'large' ? 'large' : 'normal';
+          document.documentElement.dataset.readingTheme = theme;
+          document.documentElement.dataset.textScale = scale;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#0E0E10');
+        } catch (e) {
+          document.documentElement.dataset.readingTheme = 'dark';
+        }
+      })();
+    </script>
+    <title>Chartered Seed Studio – CA Inter &amp; Final Exam Simulations</title>
+    <meta
+      name="description"
+      content="Master CA Inter &amp; CA Final with interactive simulations in Audit &amp; Ethics, Corporate Laws &amp; MCA filings, and Financial Management."
+    />
+    <meta
+      name="keywords"
+      content="CA Inter simulation, CA Final exam prep, Audit and Ethics SA labs, Corporate Laws MCA V3 filing desk, Financial Management AFM, Chartered Seed Studio"
+    />
+    <meta name="author" content="Chartered Seed Studio" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chartered Seed Studio" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://chartered-seed.online/" />
+    <meta
+      property="og:title"
+      content="Chartered Seed Studio – CA Inter &amp; Final Exam Simulations"
+    />
+    <meta
+      property="og:description"
+      content="Master CA Inter &amp; CA Final with interactive simulations in Audit &amp; Ethics, Corporate Laws &amp; MCA filings, and Financial Management."
+    />
+    <meta property="og:image" content="https://chartered-seed.online/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Chartered Seed Studio — CA Inter &amp; CA Final Simulations in Audit, Corporate Laws, and Financial Management"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Chartered Seed Studio – CA Inter &amp; Final Exam Simulations"
+    />
+    <meta
+      name="twitter:description"
+      content="Practice Audit &amp; Ethics, Corporate Laws &amp; MCA filings, and Financial Management through hands-on CA exam simulations."
+    />
+    <meta name="twitter:image" content="https://chartered-seed.online/og-image.jpg" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Seed Studio" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://key-yen-qtgzl.firebaseapp.com" />
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+    <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
+    <link rel="canonical" href="https://chartered-seed.online/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Chartered Seed Studio",
+        "url": "https://chartered-seed.online/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en-IN",
+        "image": "https://chartered-seed.online/og-image.jpg",
+        "description": "Interactive simulations for CA Inter and CA Final exam preparation across Audit & Ethics, Corporate Laws & MCA V3 filings, and Financial Management.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Chartered Seed Studio",
+          "url": "https://chartered-seed.online/",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "New Dhodiayawad St",
+            "addressLocality": "Vyara",
+            "addressRegion": "Gujarat",
+            "addressCountry": "IN"
+          }
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "99",
+          "priceCurrency": "INR",
+          "description": "One-time 30-day all-access pass (no autopay) with free flagship modules in every subject."
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var cRaw = localStorage.getItem('ca_studio_cookie_consent_v1');
+          var c = cRaw ? JSON.parse(cRaw) : null;
+          if (c && c.fonts === false) return;
+        } catch (e) {}
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.media = 'print';
+        link.onload = function () { this.media = 'all'; };
+        link.href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+        document.head.appendChild(link);
+      })();
+    </script>
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body class="bg-[#0E0E10] text-[#F4F4F5] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

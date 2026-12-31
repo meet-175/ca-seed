@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student account profile for Chartered Seed Studio.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Student email address (PII, owner/admin read only).",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL from auth provider.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "authProvider": {
+          "type": "string",
+          "description": "Primary authentication provider used at account creation.",
+          "enum": ["google", "password"]
+        },
+        "role": {
+          "type": "string",
+          "description": "Account role; client registration may only assign student.",
+          "enum": ["student"]
+        },
+        "ageBand": {
+          "type": "string",
+          "description": "DPDP Act age confirmation recorded at signup.",
+          "enum": ["18_plus", "under_18_guardian_consented"]
+        },
+        "consentAcceptedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user accepted Terms, Privacy Policy, and age/guardian declaration."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "authProvider", "role", "createdAt", "updatedAt"]
+    },
+    "PaymentOrder": {
+      "title": "PaymentOrder",
+      "description": "Immutable monthly subscription receipt record for full access to all 3 studio tracks.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Unique order document ID.",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planId": {
+          "type": "string",
+          "description": "Purchased monthly subscription plan identifier.",
+          "enum": ["monthly-all-access"]
+        },
+        "planLabel": {
+          "type": "string",
+          "description": "Human-readable plan label at time of payment.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "modulesUnlocked": {
+          "type": "array",
+          "description": "All 3 studio tracks unlocked for the active billing period."
+        },
+        "amountInr": {
+          "type": "number",
+          "description": "Exact monthly INR subscription amount (99)."
+        },
+        "billingInterval": {
+          "type": "string",
+          "description": "Recurring billing interval.",
+          "enum": ["month"]
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO currency code.",
+          "enum": ["INR"]
+        },
+        "method": {
+          "type": "string",
+          "description": "Payment method selected at checkout.",
+          "enum": ["upi", "card", "netbanking", "stripe_checkout", "razorpay_checkout"]
+        },
+        "paymentMode": {
+          "type": "string",
+          "description": "Whether payment ran through live Razorpay, Stripe, or sandbox test mode.",
+          "enum": ["razorpay", "stripe", "sandbox"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Terminal order status.",
+          "enum": ["paid"]
+        },
+        "reference": {
+          "type": "string",
+          "description": "Gateway session or sandbox receipt reference ID.",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "periodStart": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start timestamp of the paid monthly billing cycle."
+        },
+        "periodEnd": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Expiry timestamp of the paid monthly billing cycle."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was recorded."
+        }
+      },
+      "required": [
+        "orderId",
+        "uid",
+        "planId",
+        "planLabel",
+        "modulesUnlocked",
+        "amountInr",
+        "billingInterval",
+        "currency",
+        "method",
+        "paymentMode",
+        "status",
+        "reference",
+        "periodStart",
+        "periodEnd",
+        "createdAt"
+      ]
+    },
+    "ModuleEntitlement": {
+      "title": "ModuleEntitlement",
+      "description": "Time-bound monthly entitlement granting full access to a track while expiresAt is in the future.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "description": "Track ID matching document ID.",
+          "enum": ["audit", "law", "fm"]
+        },
+        "planId": {
+          "type": "string",
+          "description": "Subscription plan backing this entitlement.",
+          "enum": ["monthly-all-access"]
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Order ID backing this billing period.",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "paymentMode": {
+          "type": "string",
+          "description": "Payment verification mode of the backing order.",
+          "enum": ["razorpay", "stripe", "sandbox"]
+        },
+        "unlockedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the current cycle was activated."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the current monthly access window ends."
+        }
+      },
+      "required": ["uid", "moduleId", "planId", "orderId", "paymentMode", "unlockedAt", "expiresAt"]
+    },
+    "UserProgressSlot": {
+      "title": "UserProgressSlot",
+      "description": "Bounded cross-device sync snapshot for saves, trophies, Corporate Laws ledger, FM desks, and mistake review tracker.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching parent user document.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slotId": {
+          "type": "string",
+          "description": "Fixed sync partition matching document ID.",
+          "enum": ["audit-core", "corp-ledger", "fm-inter", "fm-final", "trophies-misc", "mistakes"]
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "Serialized JSON snapshot of the slot's localStorage keys, strictly bounded below Firestore 1MB limit.",
+          "minLength": 2,
+          "maxLength": 600000
+        },
+        "sizeBytes": {
+          "type": "number",
+          "description": "Character/byte count of payloadJson for quota monitoring."
+        },
+        "clientUpdatedAtMs": {
+          "type": "number",
+          "description": "Epoch milliseconds when the local state in this slot was last updated."
+        },
+        "schemaVersion": {
+          "type": "number",
+          "description": "Sync slot format version (1–10)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest cloud sync write."
+        }
+      },
+      "required": ["uid", "slotId", "payloadJson", "sizeBytes", "clientUpdatedAtMs", "schemaVersion", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents (PII strictly owner/admin read)."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/PaymentOrder" },
+      "description": "Immutable monthly payment receipts scoped strictly to the owning student."
+    },
+    "/users/{userId}/entitlements/{moduleId}": {
+      "schema": { "$ref": "#/entities/ModuleEntitlement" },
+      "description": "Time-bound monthly track entitlements atomically linked to a paid order document."
+    },
+    "/users/{userId}/progress/{slotId}": {
+      "schema": { "$ref": "#/entities/UserProgressSlot" },
+      "description": "Cross-device cloud progress snapshots scoped strictly to the owning student across all 3 CA subjects."
+    }
+  }
+}

@@ -1,0 +1,897 @@
+import type {
+  MeetingScenario,
+  VerificationStatus,
+} from '../../../types/corp/companyLedger';
+
+export interface Sec111VerificationEntry {
+  id: string;
+  citation: string;
+  ruleTitle: string;
+  status: VerificationStatus;
+  effectiveFrom: string;
+  note: string;
+  sourceVerification: string;
+}
+
+/**
+ * VERIFY flags for Module M5.14 — Sections 111, 112 & 113: Members' Rights & Representation.
+ * Bare-Act cross-check note: The Companies Act, 2013 places President/Governor representation
+ * under Sec. 112 and Body Corporate representation under Sec. 113. This module preserves the
+ * assignment section labels (Sec. 112 = Corporate Representative, Sec. 113 = President/Governor)
+ * and notes the bare-Act numbering inside each card description.
+ */
+export const SEC111_REPRESENTATION_VERIFICATION: Sec111VerificationEntry[] = [
+  {
+    id: 'v-sec111-thresholds',
+    citation: 'Sec. 111 thresholds',
+    ruleTitle: 'Circulation of Members’ Resolution — Requisition Threshold & Cost Rule',
+    status: 'VERIFY',
+    effectiveFrom: '2014-04-01',
+    note: 'VERIFY current wording: Prompt specifies ≥ 1/20 of total voting power OR 100 members with paid-up capital ≥ ₹1 lakh, circulated at company cost. Bare-Act cross-check: Sec. 111(1) links requisition numbers to Sec. 100 (≥ 1/10 of paid-up voting capital) and Sec. 111(2)(b) requires a reasonable expense deposit unless the company otherwise resolves. Always verify current MCA/Companies Act text before live advice.',
+    sourceVerification:
+      'Companies Act, 2013 Sec. 111(1)–(2) & Sec. 100 — verify current statutory threshold & deposit wording.',
+  },
+  {
+    id: 'v-sec112-corporate-rep',
+    citation: 'Sec. 112',
+    ruleTitle: 'Corporate Representative — Appointment by Board Resolution',
+    status: 'VERIFIED',
+    effectiveFrom: '2014-04-01',
+    note: 'A body corporate (whether a company within the Act or not) that is a member or creditor may, by resolution of its Board of Directors or other governing body, authorise a person to act as its representative at any meeting. The representative exercises the same powers and rights (quorum, show of hands, poll) as the body corporate itself — NOT a proxy u/s 105. (Bare-Act 2013 cross-ref: Bodies Corporate appear under Sec. 113; President/Governors under Sec. 112.)',
+    sourceVerification:
+      'Companies Act, 2013 (bare-Act Sec. 113 bodies corporate / Sec. 112 President & Governors).',
+  },
+  {
+    id: 'v-sec113-president-gov',
+    citation: 'Sec. 113',
+    ruleTitle: 'President / Governor Representation — Government Order Authorisation',
+    status: 'VERIFIED',
+    effectiveFrom: '2014-04-01',
+    note: 'Where the President of India or the Governor of a State is a member of a company, they may appoint such person as they think fit to act as their representative at any meeting of the company or of any class of members. The appointee is deemed to be a member personally present with full rights, including voting on show of hands, poll, and proxy appointment. (Bare-Act 2013 cross-ref: President/Governors appear under Sec. 112; Bodies Corporate under Sec. 113.)',
+    sourceVerification:
+      'Companies Act, 2013 (bare-Act Sec. 112 President & Governors / Sec. 113 bodies corporate).',
+  },
+];
+
+/**
+ * Module M5.14 — Sections 111, 112 & 113: Members' Rights & Representation (3 playable scenarios)
+ * Ledger writes: meetings[] entry with corporateRepresentatives[].
+ */
+export const SEC111_REPRESENTATION_SCENARIOS: MeetingScenario[] = [
+  // ==========================================================
+  // M5.14-A: MEMBERS' RESOLUTION CIRCULATION (SEC. 111)
+  // ==========================================================
+  {
+    id: 'm514-members-resolution-circulation',
+    moduleCode: 'M5.14',
+    code: 'M5.14-A',
+    title: 'Members’ Resolution Circulation — Requisition Threshold Test',
+    subtitle: 'Sec. 111 · 40 members holding 3.0% voting power demand free circulation — test the threshold',
+    meetingTypeId: 'agm',
+    meetingKindLabel: 'AGM',
+    eventDate: '2031-03-18',
+    meetingTime: '11:00 AM IST',
+    venue: '402, Riverfront Commerce Tower, Ashram Road, Ahmedabad 380009',
+    calledBy: 'Board of Directors — AGM Agenda & Sec. 111 Requisition Screening',
+    chairmanName: 'Ravi Mehta',
+    corporateRepresentatives: [
+      {
+        id: 'rep-m514a-req',
+        name: 'Suresh Nair (Requisitionists’ Lead)',
+        representedEntity: 'Minority Shareholders’ Bloc (40 members · 3.0% voting power)',
+        authType: 'Circulation Requisition',
+        authRef: 'REQ/SEC111/2031-09',
+        authDate: '2031-02-28',
+        rightsSummary: 'Requests mandatory circulation of proposed CSR Policy amendment at company cost (fails ≥5% / 100-member bar).',
+        valid: false,
+        note: 'Only 40 members holding 3.0% voting power (below ≥1/20 = 5% and below 100 members holding ≥₹1L paid-up capital). Also cross-check Sec. 100 / Sec. 111(2)(b) expense deposit.',
+      },
+    ],
+    briefing: {
+      fromName: 'Kavita Rao',
+      fromTitle: 'Company Secretary',
+      subject: 'Urgent Threshold Check: 40 Members (3.0% Voting Power) Demand Sec. 111 Circulation',
+      date: '2031-03-18',
+      body: [
+        'A group of **40 minority shareholders** holding **3.0% of total voting power** (aggregate paid-up value ₹60,000) submitted Requisition **`REQ/SEC111/2031-09`** demanding that the company circulate a proposed members’ resolution and 900-word statement **at the company’s own cost** ahead of the AGM.',
+        'Under the **Sec. 111 threshold brief**, mandatory circulation requires **≥ 1/20 (5%) of total voting power** OR **≥ 100 members holding paid-up capital ≥ ₹1 lakh**. *(VERIFY flag: cross-check bare-Act Sec. 111(1) reference to Sec. 100 1/10 threshold and Sec. 111(2)(b) reasonable expense deposit.)*',
+        'Flag the invalid threshold claim in the draft AGM notice, **verify the requisition dossier in Stage 4** (marking it invalid), rule on **3 points of order**, and record the outcome with `corporateRepresentatives[]` on the ledger.',
+      ],
+      keyObjective:
+        'Reject the **3.0% / 40-member** requisition as below the **Sec. 111 threshold** (do not obligate company-cost circulation), note the **VERIFY** bare-Act deposit/Sec. 100 cross-check, and log `corporateRepresentatives[]`.',
+    },
+    notice: {
+      noticeDate: '2031-02-20',
+      hasDeliberateDefect: true,
+      lines: [
+        {
+          id: 'm514a-l1',
+          label: 'Meeting Schedule & Venue',
+          text: 'Annual General Meeting of Aarav Technologies Pvt Ltd on Tuesday, 18 March 2031 at 11:00 AM IST at 402, Riverfront Commerce Tower, Ahmedabad 380009.',
+          isDefective: false,
+        },
+        {
+          id: 'm514a-l2',
+          label: 'Defective Sec. 111 Circulation Clause (Trap)',
+          text: '“Because 40 members holding 3.0% of total voting power signed REQ/SEC111/2031-09, the company is legally compelled under Sec. 111 to print and circulate their resolution at the company’s sole expense without deposit.”',
+          isDefective: true,
+          defectType: 'invalid_statutory_basis',
+          defectExplanation:
+            'Defect! 40 members holding 3.0% voting power fall SHORT of ≥ 1/20 (5%) of total voting power and SHORT of 100 members with paid-up capital ≥ ₹1 lakh (and also below bare-Act Sec. 100 / 1/10 cross-ref — VERIFY). Furthermore, Sec. 111(2)(b) addresses expense deposit rules.',
+          citation: 'Sec. 111 (VERIFY)',
+        },
+        {
+          id: 'm514a-l3',
+          label: 'Statutory Threshold Disclosure',
+          text: 'Requisitions for circulation of members’ resolutions must satisfy Sec. 111 eligibility thresholds and timely lodgement before the AGM.',
+          isDefective: false,
+        },
+        {
+          id: 'm514a-l4',
+          label: 'Statement Word-Count Limit',
+          text: 'Supporting statements circulated under Sec. 111 may not exceed 1,000 words on the proposed resolution.',
+          isDefective: false,
+        },
+      ],
+    },
+    attendees: [
+      {
+        id: 'm514a-chair',
+        role: 'Meeting Chairman',
+        name: 'Ravi Mehta (Chair)',
+        silhouette: 'chairman',
+        stance: 'support',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'director',
+      },
+      {
+        id: 'm514a-cs',
+        role: 'Company Secretary (Recorder)',
+        name: 'Kavita Rao (CS)',
+        silhouette: 'cs',
+        stance: 'object',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'kmp',
+        objection: {
+          text: 'Requisition REQ/SEC111/2031-09 has only 40 signatories holding 3.0% voting power! That fails the ≥5% (1/20) and 100-member/₹1L thresholds under Sec. 111 (and verify bare-Act Sec. 100/deposit cross-check).',
+          legalPoint: 'Sec. 111 minimum threshold not satisfied',
+          isSustained: true,
+          correctResponseId: 'sustain',
+          citation: 'Sec. 111 (VERIFY)',
+          csAdvice:
+            'Sustain the CS. Record that the requisition fails the minimum threshold and therefore does not compel circulation at company cost.',
+        },
+      },
+      {
+        id: 'm514a-m1',
+        role: 'Member (Promoter · 34%)',
+        name: 'Aarav Patel',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 34000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514a-m2',
+        role: 'Member (Director · 26%)',
+        name: 'Neha Shah',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 26000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514a-m3',
+        role: 'Member (Investor · 20%)',
+        name: 'Rohan Desai',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 20000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514a-m4',
+        role: 'Member (Requisitionist · 3%)',
+        name: 'Suresh Nair',
+        silhouette: 'shareholder',
+        stance: 'object',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 3000,
+        ledgerSource: 'member',
+        objection: {
+          text: 'Even with only 3.0% voting power and 40 members, the Board MUST print and mail our resolution at company cost — Sec. 111 gives any minority group unlimited free circulation!',
+          legalPoint: 'Claim of unlimited free circulation below threshold',
+          isSustained: false,
+          correctResponseId: 'overrule',
+          citation: 'Sec. 111(1)–(2) (VERIFY)',
+          csAdvice:
+            'Overrule! Minority rights under Sec. 111 are gated by statutory minimum shareholding/member-count thresholds (and Sec. 111(2)(b) expense deposit check).',
+        },
+      },
+      {
+        id: 'm514a-m5',
+        role: 'Member (Institutional · 12%)',
+        name: 'Kiran Joshi',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 12000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514a-aud',
+        role: 'Statutory Auditor (Observer)',
+        name: 'Engagement Partner Meera Iyer',
+        silhouette: 'auditor',
+        stance: 'object',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'auditor',
+        objection: {
+          text: 'Ensure the minutes explicitly flag the VERIFY note contrasting the 1/20 & 100-member test against bare-Act Sec. 111(1)/Sec. 100 (1/10) and Sec. 111(2)(b) expense deposit wording.',
+          legalPoint: 'Statutory citation verification in minutes',
+          isSustained: true,
+          correctResponseId: 'sustain',
+          citation: 'Sec. 111 (VERIFY)',
+          csAdvice:
+            'Sustain the auditor’s note so compliance documentation captures the verification disclaimer accurately.',
+        },
+      },
+    ],
+    resolution: {
+      title: 'Note Rejection of Below-Threshold Requisition REQ/SEC111/2031-09 & Adopt Standard AGM Agenda',
+      type: 'Ordinary',
+      text: 'RESOLVED THAT Requisition REQ/SEC111/2031-09 submitted by 40 members holding 3.0% total voting power be recorded as not meeting the statutory eligibility thresholds under Sec. 111 of the Companies Act, 2013, and that the circulated AGM agenda proceed as notified.',
+    },
+    discussionItems: [
+      {
+        id: 'm514a-d1',
+        itemNumber: 'Item 1',
+        kind: 'Statutory',
+        title: 'Count Signatories & Aggregate Voting Power',
+        section: 'Sec. 111(1) (VERIFY)',
+        raisedBy: 'Company Secretary',
+        summary: 'Confirm 40 valid signatories holding 3.0% voting power and ₹60,000 paid-up value.',
+      },
+      {
+        id: 'm514a-d2',
+        itemNumber: 'Item 2',
+        kind: 'Ordinary',
+        title: 'Compare Against Dual Threshold Test',
+        section: 'Sec. 111(1) (VERIFY)',
+        raisedBy: 'Chairman',
+        summary: '3.0% < 5% (1/20) AND 40 members < 100 members / ₹1L capital; requisition fails both limbs.',
+      },
+      {
+        id: 'm514a-d3',
+        itemNumber: 'Item 3',
+        kind: 'Statutory',
+        title: 'Check Expense Deposit & Sec. 100 Cross-Ref',
+        section: 'Sec. 111(2)(b) (VERIFY)',
+        raisedBy: 'Statutory Auditor',
+        summary: 'Log VERIFY disclaimer for bare-Act Sec. 100 (1/10) wording and reasonable expense deposit requirement.',
+      },
+      {
+        id: 'm514a-d4',
+        itemNumber: 'Item 4',
+        kind: 'Procedural',
+        title: 'Record Decision & Next AGM Guidance',
+        section: 'Sec. 118',
+        raisedBy: 'Company Secretary',
+        summary: 'Advise requisitionists on meeting the threshold if re-filing for a future general meeting.',
+      },
+    ],
+    quorumRule: {
+      kind: 'gm',
+      description: 'Private company AGM: 2 members personally present constitutes quorum (Sec. 103(1)(b)). Five equity members are present.',
+      citation: 'Sec. 103(1)(b)',
+      expectedQuorumMet: true,
+      adjournmentCorrectOptionId: 'no_adj',
+      adjournmentOptions: [
+        {
+          id: 'no_adj',
+          label: 'Quorum met (5≥2); proceed & screen REQ/SEC111/2031-09.',
+          isCorrect: true,
+          feedback: 'Correct — private company quorum of 2 members is comfortably met.',
+        },
+        {
+          id: 'adj_week',
+          label: 'Adjourn AGM — requisition failed Sec. 111 threshold.',
+          isCorrect: false,
+          feedback: 'An invalid requisition does not impair quorum or require adjournment.',
+        },
+      ],
+    },
+    minutesExpectations: {
+      requiredElements: [
+        { id: 'm514a-min-1', label: 'Sec. 111 reference & requisition ID (REQ/SEC111/2031-09)', keywords: ['111', 'req/sec111'], weight: 5, hint: 'Cite Sec. 111 and requisition ID REQ/SEC111/2031-09.' },
+        { id: 'm514a-min-2', label: '40 members / 3.0% voting power shortfall recorded', keywords: ['40', '3%', '3.0%', 'threshold', '1/20', '5%'], weight: 5, hint: 'Record that 40 members holding 3.0% failed the 1/20 (5%) / 100-member threshold.' },
+        { id: 'm514a-min-3', label: 'Company not obligated to circulate at own cost', keywords: ['cost', 'deposit', 'reject', 'not meet', 'below'], weight: 5, hint: 'Note the requisition was rejected and company need not circulate at its own cost.' },
+        { id: 'm514a-min-4', label: 'Ordinary resolution & voting result noted', keywords: ['ordinary', 'passed', 'favour', 'votes'], weight: 5, hint: 'Record the ordinary resolution outcome and vote tally.' },
+      ],
+      modelMinutes:
+        'AGM held on 18 March 2031 at 402, Riverfront Commerce Tower, Ahmedabad. Quorum met (5 members present). Requisition REQ/SEC111/2031-09 under Sec. 111 submitted by 40 members holding 3.0% voting power was examined and rejected as below the 1/20 (5%) voting-power / 100-member threshold (VERIFY note logged regarding bare-Act Sec. 100 1/10 cross-ref and Sec. 111(2)(b) expense deposit). The company is not obligated to circulate the resolution at its own cost. Ordinary resolution adopting the notified AGM agenda passed by majority votes in favour.',
+    },
+    voting: {
+      expectedMode: 'show_of_hands',
+      allowedModes: ['show_of_hands', 'poll', 'e_voting', 'postal_ballot'],
+      thresholdType: 'ordinary',
+      expectedResult: 'passed',
+      explanation:
+        'Ordinary resolution passed (4 support vs 1 object). Requisition REQ/SEC111/2031-09 rejected as below Sec. 111 thresholds.',
+    },
+    citations: ['Sec. 111 (VERIFY)', 'Sec. 100 (Cross-Ref)', 'Sec. 103(1)(b)', 'Sec. 118'],
+    consequences: {
+      passNote: 'Requisition REQ/SEC111/2031-09 correctly rejected below threshold; corporateRepresentatives[] recorded with VERIFY note.',
+      failNote: 'Erroneously forcing company-cost circulation on a below-threshold requisition exposes management to ultra vires cost objections.',
+    },
+  },
+
+  // ==========================================================
+  // M5.14-B: CORPORATE REPRESENTATIVE (SEC. 112)
+  // ==========================================================
+  {
+    id: 'm514-corporate-representative',
+    moduleCode: 'M5.14',
+    code: 'M5.14-B',
+    title: 'Corporate Representative — Verify Board Resolution',
+    subtitle: 'Sec. 112 (bare-Act cross-ref Sec. 113) · Body corporate appoints rep by Board Resolution, NOT Form MGT-11',
+    meetingTypeId: 'egm',
+    meetingKindLabel: 'EGM',
+    eventDate: '2031-03-25',
+    meetingTime: '02:30 PM IST',
+    venue: '402, Riverfront Commerce Tower, Ashram Road, Ahmedabad 380009',
+    calledBy: 'Board of Directors — EGM with Body Corporate Member Participation',
+    chairmanName: 'Ravi Mehta',
+    corporateRepresentatives: [
+      {
+        id: 'rep-m514b-apex',
+        name: 'Vikram Desai (Corporate Rep)',
+        representedEntity: 'Apex Holdings Pvt Ltd (25% Equity Member)',
+        authType: 'Board Resolution',
+        authRef: 'BR/APEX/2031-042',
+        authDate: '2031-03-10',
+        rightsSummary: 'Same rights as Apex Holdings: counts for quorum, speaks, and votes on BOTH Show of Hands and Poll.',
+        valid: true,
+        note: 'Certified true copy of Board Resolution BR/APEX/2031-042 on Apex Holdings letterhead, signed by two directors with company stamp — NOT a Form MGT-11 proxy. (Bare-Act cross-ref: Sec. 113.)',
+      },
+    ],
+    briefing: {
+      fromName: 'Kavita Rao',
+      fromTitle: 'Company Secretary',
+      subject: 'Standing Corporate Representative — Inspect Board Resolution BR/APEX/2031-042',
+      date: '2031-03-25',
+      body: [
+        '**Apex Holdings Pvt Ltd** (a body corporate holding 25% equity) sent **Vikram Desai** to represent it at today’s EGM under **Board Resolution `BR/APEX/2031-042`** dated **10 March 2031**.',
+        'At the door, a shareholder objects that Vikram **did not file Form MGT-11 48 hours early** and tries to bar him from counting toward quorum or voting on a **Show of Hands**!',
+        'In Stage 4, shadow **`Vikram Desai (Corporate Rep)`** **STANDS UP**. Click the **Board Resolution Verification Card** to verify `BR/APEX/2031-042`, sustain full corporate-representative rights (quorum + Show of Hands + Poll), and log `corporateRepresentatives[]`. *(Bare-Act 2013 cross-ref: Bodies Corporate appear under Sec. 113; President/Governors under Sec. 112.)*',
+      ],
+      keyObjective:
+        'Verify **Board Resolution `BR/APEX/2031-042`** for the standing **Corporate Representative**, distinguish from **Form MGT-11 Proxy**, and confirm **full member rights** (quorum + Show of Hands + Poll).',
+    },
+    notice: {
+      noticeDate: '2031-03-01',
+      hasDeliberateDefect: true,
+      lines: [
+        {
+          id: 'm514b-l1',
+          label: 'EGM Notice & Agenda',
+          text: 'Extraordinary General Meeting of Aarav Technologies Pvt Ltd on Tuesday, 25 March 2031 at 02:30 PM IST to approve capital expansion into Pune.',
+          isDefective: false,
+        },
+        {
+          id: 'm514b-l2',
+          label: 'Wrong Proxy Filing Note for Body Corporate (Trap)',
+          text: '“Corporate representatives appointed by a body corporate via Board Resolution must file Form MGT-11 48 hours before the meeting and may NOT vote on a show of hands.”',
+          isDefective: true,
+          defectType: 'invalid_statutory_basis',
+          defectExplanation:
+            'Defect! A corporate representative authorised by a Board Resolution is NOT a proxy u/s 105. Form MGT-11 and the 48-hour bar do NOT apply — the representative has the SAME rights as the body corporate, including quorum and voting on a show of hands (bare-Act Sec. 113).',
+          citation: 'Sec. 112 (bare-Act Sec. 113)',
+        },
+        {
+          id: 'm514b-l3',
+          label: 'Authority Inspection Note',
+          text: 'Certified copy of the authorising Board Resolution should be produced for inspection and recorded in the attendance register.',
+          isDefective: false,
+        },
+        {
+          id: 'm514b-l4',
+          label: 'Special Business Disclosure',
+          text: 'Explanatory statement u/s 102 annexed for the Pune expansion capital approval resolution.',
+          isDefective: false,
+        },
+      ],
+    },
+    attendees: [
+      {
+        id: 'm514b-chair',
+        role: 'Meeting Chairman',
+        name: 'Ravi Mehta (Chair)',
+        silhouette: 'chairman',
+        stance: 'support',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'director',
+      },
+      {
+        id: 'm514b-cs',
+        role: 'Company Secretary (Recorder)',
+        name: 'Kavita Rao (CS)',
+        silhouette: 'cs',
+        stance: 'support',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'kmp',
+      },
+      {
+        id: 'm514b-corp',
+        role: 'Corporate Representative (Apex Holdings · 25%)',
+        name: 'Vikram Desai (Corporate Rep)',
+        silhouette: 'shareholder',
+        stance: 'object',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 25000,
+        ledgerSource: 'member',
+        objection: {
+          text: 'I hold certified Board Resolution BR/APEX/2031-042 from Apex Holdings Pvt Ltd! I stand to demand recognition as a Corporate Representative — NOT a proxy — with full quorum and show-of-hands voting rights!',
+          legalPoint: 'Verify Board Resolution BR/APEX/2031-042 & grant full rights',
+          isSustained: true,
+          correctResponseId: 'sustain',
+          citation: 'Sec. 112 (bare-Act Sec. 113)',
+          csAdvice:
+            'Sustain Vikram Desai after verifying BR/APEX/2031-042! Unlike a Sec. 105 proxy, a corporate representative is entitled to the same rights as the body corporate (quorum, speak, show of hands, poll).',
+        },
+      },
+      {
+        id: 'm514b-m1',
+        role: 'Member (Promoter · 35%)',
+        name: 'Aarav Patel',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 35000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514b-m2',
+        role: 'Member (Rival Bloc · 15%)',
+        name: 'Rohan Desai',
+        silhouette: 'shareholder',
+        stance: 'object',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 15000,
+        ledgerSource: 'member',
+        objection: {
+          text: 'Vikram didn’t file Form MGT-11 48 hours ago! Treat him as a late proxy and throw him off the show-of-hands vote!',
+          legalPoint: 'Misclassifying corporate rep as Sec. 105 proxy',
+          isSustained: false,
+          correctResponseId: 'overrule',
+          citation: 'Sec. 112 vs Sec. 105',
+          csAdvice:
+            'Overrule Rohan! A representative authorised by a Board Resolution is NOT a proxy and is exempt from Form MGT-11 / 48-hour filing.',
+        },
+      },
+      {
+        id: 'm514b-m3',
+        role: 'Member (Director · 15%)',
+        name: 'Neha Shah',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 15000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514b-m4',
+        role: 'Member (Angel · 10%)',
+        name: 'Kiran Joshi',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 10000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514b-aud',
+        role: 'Statutory Auditor (Observer)',
+        name: 'Engagement Partner Meera Iyer',
+        silhouette: 'auditor',
+        stance: 'object',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'auditor',
+        objection: {
+          text: 'Confirm the certified copy of Board Resolution BR/APEX/2031-042 is filed in the EGM attendance bundle and record the bare-Act cross-ref (Sec. 113 bodies corporate / Sec. 112 Govt).',
+          legalPoint: 'Preserve certified resolution in attendance records',
+          isSustained: true,
+          correctResponseId: 'sustain',
+          citation: 'Sec. 112 / bare-Act Sec. 113',
+          csAdvice:
+            'Sustain the auditor’s documentation request so the representative’s authority is fully auditable.',
+        },
+      },
+    ],
+    resolution: {
+      title: 'Approve Capital Expenditure for Pune Manufacturing Facility',
+      type: 'Ordinary',
+      text: 'RESOLVED THAT approval of the members be and is hereby accorded for capital expenditure of ₹4.50 Crore for the Pune facility expansion, with corporate representative Vikram Desai (BR/APEX/2031-042) duly recorded as entitled to full voting rights.',
+    },
+    discussionItems: [
+      {
+        id: 'm514b-d1',
+        itemNumber: 'Item 1',
+        kind: 'Statutory',
+        title: 'Inspect Board Resolution BR/APEX/2031-042',
+        section: 'Sec. 112 (bare-Act Sec. 113)',
+        raisedBy: 'Company Secretary',
+        summary: 'Verify company letterhead, passing date (10 Mar 2031), authorised name, and directors’ signatures.',
+      },
+      {
+        id: 'm514b-d2',
+        itemNumber: 'Item 2',
+        kind: 'Procedural',
+        title: 'Distinguish Corporate Rep from Sec. 105 Proxy',
+        section: 'Sec. 112 vs Sec. 105',
+        raisedBy: 'Chairman',
+        summary: 'No Form MGT-11 or 48-hour filing bar applies; representative is treated as personally present.',
+      },
+      {
+        id: 'm514b-d3',
+        itemNumber: 'Item 3',
+        kind: 'Ordinary',
+        title: 'Confirm Show-of-Hands & Poll Rights',
+        section: 'Sec. 107 / Sec. 112',
+        raisedBy: 'Corporate Representative',
+        summary: 'Confirm full voting rights on both Show of Hands and Poll plus ability to demand a poll.',
+      },
+      {
+        id: 'm514b-d4',
+        itemNumber: 'Item 4',
+        kind: 'Statutory',
+        title: 'File Certified Copy in Attendance Register',
+        section: 'Sec. 118',
+        raisedBy: 'Statutory Auditor',
+        summary: 'Attach BR/APEX/2031-042 and record corporateRepresentatives[] entry on the meeting ledger.',
+      },
+    ],
+    quorumRule: {
+      kind: 'gm',
+      description: 'Private company EGM: 2 members personally present constitutes quorum. Vikram Desai (Corporate Rep) counts toward quorum personally — 5 total eligible members.',
+      citation: 'Sec. 103(1)(b) & Sec. 112',
+      expectedQuorumMet: true,
+      adjournmentCorrectOptionId: 'no_adj',
+      adjournmentOptions: [
+        {
+          id: 'no_adj',
+          label: 'Quorum met (5≥2, incl. Corp Rep Vikram Desai); proceed.',
+          isCorrect: true,
+          feedback: 'Correct — a duly authorised corporate representative counts toward quorum personally.',
+        },
+        {
+          id: 'adj_exclude',
+          label: 'Exclude Vikram Desai as a proxy and adjourn for missing MGT-11.',
+          isCorrect: false,
+          feedback: 'Wrong — he holds a Board Resolution, not a proxy form.',
+        },
+      ],
+    },
+    minutesExpectations: {
+      requiredElements: [
+        { id: 'm514b-min-1', label: 'Board Resolution reference (BR/APEX/2031-042) & Apex Holdings', keywords: ['br/apex', 'apex', 'board resolution'], weight: 5, hint: 'Cite Board Resolution BR/APEX/2031-042 passed by Apex Holdings Pvt Ltd.' },
+        { id: 'm514b-min-2', label: 'Distinction from Sec. 105 proxy / MGT-11 noted', keywords: ['proxy', 'mgt-11', 'not a proxy', 'show of hands'], weight: 5, hint: 'Clarify the corporate rep is not a Sec. 105 proxy and needs no Form MGT-11.' },
+        { id: 'm514b-min-3', label: 'Full rights (quorum + voting) confirmed for Vikram Desai', keywords: ['quorum', 'full rights', 'voting', 'vikram'], weight: 5, hint: 'Confirm Vikram Desai counted for quorum and exercised full voting rights.' },
+        { id: 'm514b-min-4', label: 'Ordinary resolution & voting result recorded', keywords: ['ordinary', 'passed', 'pune', 'votes'], weight: 5, hint: 'Record the Pune expansion ordinary resolution and voting result.' },
+      ],
+      modelMinutes:
+        'EGM held on 25 March 2031 at 402, Riverfront Commerce Tower, Ahmedabad. Certified true copy of Board Resolution BR/APEX/2031-042 passed by Apex Holdings Pvt Ltd authorising Shri Vikram Desai as Corporate Representative under Sec. 112 (bare-Act Sec. 113) was inspected and verified. Noted that a corporate representative is NOT a proxy u/s 105, requires no Form MGT-11, and exercises full rights including quorum, show of hands, and poll voting. Ordinary resolution approving Pune facility expansion passed by majority votes.',
+    },
+    voting: {
+      expectedMode: 'show_of_hands',
+      allowedModes: ['show_of_hands', 'poll', 'e_voting', 'postal_ballot'],
+      thresholdType: 'ordinary',
+      expectedResult: 'passed',
+      explanation:
+        'Ordinary resolution passed with Corporate Representative Vikram Desai (BR/APEX/2031-042) exercising full voting rights on show of hands (4 support vs 1 object).',
+    },
+    citations: ['Sec. 112 (VERIFIED · bare-Act Sec. 113)', 'Sec. 105 (Contrast)', 'Sec. 103(1)(b)'],
+    consequences: {
+      passNote: 'Standing Corporate Representative verified via BR/APEX/2031-042 with full quorum and show-of-hands rights recorded in corporateRepresentatives[].',
+      failNote: 'Improperly excluding a valid corporate representative invalidates EGM voting results and triggers member-oppression complaints.',
+    },
+  },
+
+  // ==========================================================
+  // M5.14-C: PRESIDENT / GOVERNOR REPRESENTATION (SEC. 113)
+  // ==========================================================
+  {
+    id: 'm514-president-governor-rep',
+    moduleCode: 'M5.14',
+    code: 'M5.14-C',
+    title: 'President / Governor Representation — Government Order',
+    subtitle: 'Sec. 113 (bare-Act cross-ref Sec. 112) · Governor of Gujarat appoints representative via GO/IND-GUJ/2031/118',
+    meetingTypeId: 'agm',
+    meetingKindLabel: 'AGM',
+    eventDate: '2031-04-08',
+    meetingTime: '03:00 PM IST',
+    venue: '402, Riverfront Commerce Tower, Ashram Road, Ahmedabad 380009',
+    calledBy: 'Board of Directors — AGM with State Government Shareholding',
+    chairmanName: 'Ravi Mehta',
+    corporateRepresentatives: [
+      {
+        id: 'rep-m514c-guj',
+        name: 'Meera Joshi (Corporate Rep)',
+        representedEntity: 'Governor of Gujarat — Industries & Mines Dept (18% Equity)',
+        authType: 'Government Order',
+        authRef: 'GO/IND-GUJ/2031/118',
+        authDate: '2031-03-22',
+        rightsSummary: 'Deemed member personally present with full rights: quorum, show of hands, poll, and power to appoint proxy.',
+        valid: true,
+        note: 'Sealed Government Order issued in the name of the Governor of Gujarat appointing Smt. Meera Joshi, IAS. No corporate Board Resolution or Form MGT-11 needed. (Bare-Act cross-ref: Sec. 112.)',
+      },
+    ],
+    briefing: {
+      fromName: 'Kavita Rao',
+      fromTitle: 'Company Secretary',
+      subject: 'State Shareholding Representation — Verify Government Order GO/IND-GUJ/2031/118',
+      date: '2031-04-08',
+      body: [
+        'In this scenario, the **Governor of Gujarat** holds **18% equity** (strategic industrial promotion stake) and has appointed **Smt. Meera Joshi, IAS** via **Government Order `GO/IND-GUJ/2031/118`** dated **22 March 2031**.',
+        'One director wrongly asks why the Governor **did not attach a company Board Resolution or Form MGT-11**! Remember: the President or Governor appoints a representative by **Government Order / Notification** — the appointee is **deemed to be a member personally present** with ALL member rights (including show of hands, poll, and even appointing a proxy!).',
+        'In Stage 4, shadow **`Meera Joshi (Corporate Rep)`** stands up. **Verify `GO/IND-GUJ/2031/118`**, sustain her deemed-member rights, and commit `corporateRepresentatives[]` to the ledger. *(Bare-Act 2013 cross-ref: President/Governors appear under Sec. 112; Bodies Corporate under Sec. 113.)*',
+      ],
+      keyObjective:
+        'Verify **Government Order `GO/IND-GUJ/2031/118`**, reject the demand for a Board Resolution / MGT-11, and confirm **deemed member personally present** rights (quorum + Show of Hands + Poll + proxy power).',
+    },
+    notice: {
+      noticeDate: '2031-03-14',
+      hasDeliberateDefect: true,
+      lines: [
+        {
+          id: 'm514c-l1',
+          label: 'AGM Notice — State Equity Stakeholder',
+          text: 'General Meeting notice issued to all equity shareholders including the Office of the Governor of Gujarat (18% equity, Industries & Mines Dept).',
+          isDefective: false,
+        },
+        {
+          id: 'm514c-l2',
+          label: 'Invalid Board Resolution Requirement for Governor (Trap)',
+          text: '“Any representative of the Governor of Gujarat must submit a Board Resolution of a company plus Form MGT-11 to be admitted as an observer without voting rights.”',
+          isDefective: true,
+          defectType: 'invalid_statutory_basis',
+          defectExplanation:
+            'Defect! The President of India or Governor of a State acts via Government Order/authorisation — NOT a company Board Resolution or Form MGT-11. Their representative is deemed a member personally present with full rights including voting on show of hands & poll (bare-Act Sec. 112).',
+          citation: 'Sec. 113 (bare-Act Sec. 112)',
+        },
+        {
+          id: 'm514c-l3',
+          label: 'Deemed Member Rights Confirmation',
+          text: 'Authorised Government representatives exercise the same rights and powers as the President or Governor, including the right to vote by proxy.',
+          isDefective: false,
+        },
+        {
+          id: 'm514c-l4',
+          label: 'Statutory Filing & Minutes',
+          text: 'Original/certified copy of Government Order shall be preserved with meeting attendance records.',
+          isDefective: false,
+        },
+      ],
+    },
+    attendees: [
+      {
+        id: 'm514c-chair',
+        role: 'Meeting Chairman',
+        name: 'Ravi Mehta (Chair)',
+        silhouette: 'chairman',
+        stance: 'support',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'director',
+      },
+      {
+        id: 'm514c-cs',
+        role: 'Company Secretary (Recorder)',
+        name: 'Kavita Rao (CS)',
+        silhouette: 'cs',
+        stance: 'support',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'kmp',
+      },
+      {
+        id: 'm514c-gov',
+        role: 'Governor’s Representative (18% Equity)',
+        name: 'Meera Joshi (Corporate Rep)',
+        silhouette: 'shareholder',
+        stance: 'object',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 18000,
+        ledgerSource: 'member',
+        objection: {
+          text: 'I present sealed Government Order GO/IND-GUJ/2031/118 issued by the Governor of Gujarat! Record me as a deemed member personally present — full quorum, show-of-hands, poll, and proxy-appointment rights!',
+          legalPoint: 'Verify Government Order & grant deemed-member rights',
+          isSustained: true,
+          correctResponseId: 'sustain',
+          citation: 'Sec. 113 (bare-Act Sec. 112)',
+          csAdvice:
+            'Sustain Smt. Meera Joshi after verifying GO/IND-GUJ/2031/118! A President/Governor representative is deemed personally present with full member rights.',
+        },
+      },
+      {
+        id: 'm514c-m1',
+        role: 'Member (Promoter · 32%)',
+        name: 'Aarav Patel',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 32000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514c-m2',
+        role: 'Member (Director · 20%)',
+        name: 'Neha Shah',
+        silhouette: 'shareholder',
+        stance: 'object',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 20000,
+        ledgerSource: 'member',
+        objection: {
+          text: 'Without a Board Resolution or Form MGT-11, the Governor’s representative should sit strictly as a silent observer!',
+          legalPoint: 'Demanding Board Resolution / MGT-11 from Governor’s rep',
+          isSustained: false,
+          correctResponseId: 'overrule',
+          citation: 'Sec. 113 (bare-Act Sec. 112)',
+          csAdvice:
+            'Overrule Neha! The Governor does not hold a Board meeting to issue a Board Resolution — a sealed Government Order confers full deemed-member rights.',
+        },
+      },
+      {
+        id: 'm514c-m3',
+        role: 'Member (Investor · 18%)',
+        name: 'Rohan Desai',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 18000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514c-m4',
+        role: 'Member (Angel · 12%)',
+        name: 'Kiran Joshi',
+        silhouette: 'shareholder',
+        stance: 'support',
+        countsForQuorum: true,
+        canVote: true,
+        sharesHeld: 12000,
+        ledgerSource: 'member',
+      },
+      {
+        id: 'm514c-aud',
+        role: 'Statutory Auditor (Observer)',
+        name: 'Engagement Partner Meera Iyer',
+        silhouette: 'auditor',
+        stance: 'object',
+        countsForQuorum: false,
+        canVote: false,
+        ledgerSource: 'auditor',
+        objection: {
+          text: 'Confirm the minutes record GO/IND-GUJ/2031/118, deemed personal presence of the Governor’s representative, and note bare-Act Sec. 112 cross-reference.',
+          legalPoint: 'Document Government Order authority in minutes',
+          isSustained: true,
+          correctResponseId: 'sustain',
+          citation: 'Sec. 113 / bare-Act Sec. 112',
+          csAdvice:
+            'Sustain the auditor’s note so Government equity representation is cleanly documented.',
+        },
+      },
+    ],
+    resolution: {
+      title: 'Approve Annual Industrial Grant Compliance Report & State-Equity Charter',
+      type: 'Ordinary',
+      text: 'RESOLVED THAT the FY 2030–31 Industrial Grant Compliance Report be approved, noting the Governor of Gujarat’s representative Smt. Meera Joshi, IAS (GO/IND-GUJ/2031/118) as deemed personally present with full voting rights.',
+    },
+    discussionItems: [
+      {
+        id: 'm514c-d1',
+        itemNumber: 'Item 1',
+        kind: 'Statutory',
+        title: 'Inspect Government Order GO/IND-GUJ/2031/118',
+        section: 'Sec. 113 (bare-Act Sec. 112)',
+        raisedBy: 'Company Secretary',
+        summary: 'Confirm official seal of Industries & Mines Dept, order date (22 Mar 2031), and appointee name.',
+      },
+      {
+        id: 'm514c-d2',
+        itemNumber: 'Item 2',
+        kind: 'Ordinary',
+        title: 'Confirm Deemed Personal Presence',
+        section: 'Sec. 113 (bare-Act Sec. 112)',
+        raisedBy: 'Chairman',
+        summary: 'Counts toward quorum personally and holds full voting rights on show of hands & poll.',
+      },
+      {
+        id: 'm514c-d3',
+        itemNumber: 'Item 3',
+        kind: 'Procedural',
+        title: 'Note Right to Appoint Proxy',
+        section: 'Sec. 113 / Sec. 105',
+        raisedBy: 'Governor’s Representative',
+        summary: 'Unlike a normal Sec. 105 proxy, a President/Governor rep can even appoint a proxy further.',
+      },
+      {
+        id: 'm514c-d4',
+        itemNumber: 'Item 4',
+        kind: 'Statutory',
+        title: 'Preserve Order in Statutory Records',
+        section: 'Sec. 118',
+        raisedBy: 'Statutory Auditor',
+        summary: 'Attach certified copy of GO/IND-GUJ/2031/118 and log corporateRepresentatives[] on the ledger.',
+      },
+    ],
+    quorumRule: {
+      kind: 'gm',
+      description: 'Private company AGM: 2 members personally present constitutes quorum. Governor’s representative counts personally — 5 eligible members present.',
+      citation: 'Sec. 103(1)(b) & Sec. 113',
+      expectedQuorumMet: true,
+      adjournmentCorrectOptionId: 'no_adj',
+      adjournmentOptions: [
+        {
+          id: 'no_adj',
+          label: 'Quorum met (5≥2, incl. Governor’s rep); proceed.',
+          isCorrect: true,
+          feedback: 'Correct — deemed personal presence counts cleanly toward quorum.',
+        },
+        {
+          id: 'adj_board',
+          label: 'Adjourn until Governor sends Board Resolution.',
+          isCorrect: false,
+          feedback: 'Incorrect — the Governor acts via Government Order, never a Board Resolution.',
+        },
+      ],
+    },
+    minutesExpectations: {
+      requiredElements: [
+        { id: 'm514c-min-1', label: 'Government Order GO/IND-GUJ/2031/118 cited', keywords: ['go/ind-guj', 'government order', 'governor'], weight: 5, hint: 'Cite Government Order GO/IND-GUJ/2031/118 from the Governor of Gujarat.' },
+        { id: 'm514c-min-2', label: 'Deemed personally present & full rights confirmed', keywords: ['deemed', 'personally present', 'quorum', 'full rights'], weight: 5, hint: 'Confirm Meera Joshi is deemed personally present with full member rights.' },
+        { id: 'm514c-min-3', label: 'No Board Resolution / MGT-11 required noted', keywords: ['board resolution', 'mgt-11', 'not required', 'no board'], weight: 5, hint: 'State no Board Resolution or Form MGT-11 is required for a Government Order.' },
+        { id: 'm514c-min-4', label: 'Ordinary resolution & voting result recorded', keywords: ['ordinary', 'passed', 'grant', 'votes'], weight: 5, hint: 'Record the Industrial Grant Compliance Report ordinary resolution result.' },
+      ],
+      modelMinutes:
+        'AGM held on 8 April 2031 at 402, Riverfront Commerce Tower, Ahmedabad. Sealed Government Order GO/IND-GUJ/2031/118 issued by the Governor of Gujarat appointing Smt. Meera Joshi, IAS as representative under Sec. 113 (bare-Act Sec. 112) was verified. Noted that no Board Resolution or Form MGT-11 is required; the appointee is deemed personally present with full rights (quorum, show of hands, poll, and proxy appointment). Ordinary resolution approving the Industrial Grant Compliance Report passed by majority votes.',
+    },
+    voting: {
+      expectedMode: 'show_of_hands',
+      allowedModes: ['show_of_hands', 'poll', 'e_voting', 'postal_ballot'],
+      thresholdType: 'ordinary',
+      expectedResult: 'passed',
+      explanation:
+        'Ordinary resolution passed with Governor’s representative Smt. Meera Joshi (GO/IND-GUJ/2031/118) exercising deemed-member full rights (4 support vs 1 object).',
+    },
+    citations: ['Sec. 113 (VERIFIED · bare-Act Sec. 112)', 'Sec. 103(1)(b)', 'Sec. 118'],
+    consequences: {
+      passNote: 'Government Order GO/IND-GUJ/2031/118 verified and deemed-member representation recorded cleanly in corporateRepresentatives[].',
+      failNote: 'Demanding corporate Board Resolutions or treating a State representative as a silent observer violates statutory representation rights.',
+    },
+  },
+];

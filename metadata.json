@@ -1,0 +1,6 @@
+{
+  "name": "SA 200 — The Auditor's Compass",
+  "description": "Interactive Chartered Accountancy practice studio: audit and ethics simulations for CA Inter and CA Final, built around Indian Standards on Auditing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

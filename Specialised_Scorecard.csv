@@ -1,0 +1,67 @@
+surface,group,id,passMark,perfectScore,perfectPassed,longestScore,longestPassed,exploitScore,exploitPassed,keywordsScore,keywordsPassed,zeroCalcScore,zeroCalcPassed,flagAllScore,flagAllPassed,wrongCiteScore,wrongCitePassed,bareKwDraftScore,notes
+Audit Desk,Prompt 5.8,audit-desk-full-set-a,50,100,1,15,0,33,0,58,0,80,0,21,0,50,0,BLOCKED(7w),Redraft blocks bare keyword dump
+Audit Desk,Prompt 5.8,audit-desk-full-set-b,50,100,1,25,0,33,0,58,0,80,0,21,0,50,0,BLOCKED(7w),Redraft blocks bare keyword dump
+Ethics Full Case,Ethics Expansion,clause-checker-ethics-pack,50,100,1,0,0,20,0,31,0,80,0,20,0,50,0,N/A,"6 exhibits, 4 calcs, 4 balanced decisions, 1 written task with keyTerms"
+Fieldwork Lab,Prompt 5.9,fw-vouching,70,100,1,25,0,21,0,10,0,50,0,0,0,35,0,N/A,"25 items, 4 decisions, budget 11.5h"
+Fieldwork Lab,Prompt 5.9,fw-stock,70,100,1,25,0,33,0,15,0,50,0,0,0,40,0,N/A,"10 items, 4 decisions, budget 8h"
+Fieldwork Lab,Prompt 5.9,fw-bank,70,100,1,25,0,38,0,23,0,50,0,3,0,40,0,N/A,"8 items, 3 decisions, budget 7h"
+Fieldwork Lab,Prompt 5.9,fw-payroll,70,100,1,25,0,31,0,22,0,50,0,2,0,40,0,N/A,"8 items, 3 decisions, budget 8h"
+Fieldwork Lab,Prompt 5.9,case-phantom-balance,70,100,1,25,0,36,0,32,0,50,0,12,0,40,0,N/A,"7 items, 3 decisions, budget 5h"
+Fieldwork Lab,Prompt 5.9,case-escrow,70,100,1,25,0,53,0,49,0,50,0,29,0,40,0,N/A,"7 items, 3 decisions, budget 4h"
+Corporate Law,Dept 1 (Inc/Capital),inc-1-1:CM,75,100,1,4,0,8,0,56,0,70,0,0,0,73,0,6/20,draft
+Corporate Law,Dept 1 (Inc/Capital),inc-1-1:BM,75,100,1,32,0,16,0,57,0,74,0,0,0,73,0,6/20,draft
+Corporate Law,Dept 1 (Inc/Capital),inc-1-2:CM,75,100,1,9,0,21,0,60,0,70,0,13,0,73,0,N/A,error-id
+Corporate Law,Dept 1 (Inc/Capital),inc-1-2:BM,75,100,1,11,0,11,0,52,0,74,0,0,0,73,0,6/20,draft
+Corporate Law,Dept 1 (Inc/Capital),inc-1-3:CM,75,100,1,9,0,21,0,56,0,70,0,13,0,73,0,N/A,error-id
+Corporate Law,Dept 1 (Inc/Capital),inc-1-3:BM,75,100,1,8,0,26,0,57,0,74,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 1 (Inc/Capital),inc-1-4:CM,75,100,1,9,0,13,0,56,0,70,0,0,0,73,0,6/20,draft
+Corporate Law,Dept 1 (Inc/Capital),inc-1-4:BM,75,100,1,27,0,26,0,60,0,70,0,18,0,73,0,N/A,error-id
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-1:CM,75,100,1,6,0,6,0,56,0,70,0,0,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-1:BM,75,100,1,28,0,16,0,52,0,74,0,5,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-2:CM,75,100,1,9,0,17,0,56,0,70,0,4,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-2:BM,75,100,1,32,0,26,0,57,0,74,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-3:CM,75,100,1,9,0,17,0,56,0,70,0,4,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-3:BM,75,100,1,32,0,26,0,57,0,74,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-4:CM,75,100,1,6,0,21,0,56,0,70,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-4:BM,75,100,1,32,0,21,0,52,0,74,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-5:CM,75,100,1,6,0,10,0,56,0,70,0,4,0,73,0,6/20,draft
+Corporate Law,Dept 2 (Charges/Meetings),sc-2-5:BM,75,100,1,28,0,26,0,57,0,74,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-1:CM,75,100,1,5,0,10,0,56,0,70,0,5,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-1:BM,75,100,1,45,0,16,0,57,0,74,0,0,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-2:CM,75,100,1,9,0,21,0,56,0,70,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-2:BM,75,100,1,27,0,26,0,56,0,70,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-3:CM,75,100,1,4,0,14,0,56,0,70,0,8,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-3:BM,75,100,1,25,0,26,0,57,0,74,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-4:CM,75,100,1,6,0,10,0,56,0,70,0,4,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-4:BM,75,100,1,28,0,26,0,57,0,74,0,10,0,73,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-5:CM,75,96,1,26,0,31,0,57,0,70,0,15,0,70,0,6/20,draft
+Corporate Law,Dept 3 (Allotment/CSR),ddc-3-5:BM,75,100,1,28,0,31,0,57,0,74,0,15,0,73,0,6/20,draft
+Corporate Law,Dept 4 (Div/Accounts/Dir),d4-a1-dividend:CM,75,100,1,9,0,22,0,52,0,70,0,16,0,73,0,6/20,draft
+Corporate Law,Dept 4 (Div/Accounts/Dir),d4-a1-dividend:BM,75,100,1,39,0,31,0,57,0,74,0,15,0,73,0,6/20,draft
+Corporate Law,Dept 4 (Div/Accounts/Dir),d4-a2-accounts-audit:CM,75,100,1,9,0,29,0,56,0,70,0,16,0,73,0,6/20,draft
+Corporate Law,Dept 4 (Div/Accounts/Dir),d4-a2-accounts-audit:BM,75,100,1,39,0,31,0,57,0,74,0,15,0,73,0,6/20,draft
+Corporate Law,Dept 4 (Div/Accounts/Dir),d4-a3-directors:CM,75,100,1,9,0,29,0,56,0,70,0,16,0,73,0,6/20,draft
+Corporate Law,Dept 4 (Div/Accounts/Dir),d4-a3-directors:BM,75,100,1,39,0,31,0,57,0,74,0,15,0,73,0,6/20,draft
+Corporate Law,Dept 6 (Loans/Schemes/Opp/Winding),d6-a1-loans-rpt:CM,75,100,1,9,0,29,0,56,0,70,0,16,0,73,0,6/20,draft
+Corporate Law,Dept 6 (Loans/Schemes/Opp/Winding),d6-a1-loans-rpt:BM,75,100,1,39,0,31,0,57,0,74,0,15,0,73,0,6/20,draft
+Corporate Law,Dept 6 (Loans/Schemes/Opp/Winding),d6-a2-schemes:CM,75,100,1,13,0,25,0,56,0,70,0,12,0,73,0,6/20,draft
+Corporate Law,Dept 6 (Loans/Schemes/Opp/Winding),d6-a2-schemes:BM,75,100,1,51,0,31,0,57,0,74,0,15,0,73,0,6/20,draft
+Corporate Law,Dept 6 (Loans/Schemes/Opp/Winding),d6-a3-oppression:CM,75,100,1,13,0,29,0,56,0,70,0,16,0,73,0,6/20,draft
+Corporate Law,Dept 6 (Loans/Schemes/Opp/Winding),d6-a3-oppression:BM,75,100,1,51,0,31,0,57,0,74,0,15,0,73,0,6/20,draft
+Corporate Law,Dept 6 (Loans/Schemes/Opp/Winding),d6-a4-winding-up:CM,75,100,1,13,0,25,0,56,0,70,0,12,0,73,0,6/20,draft
+Corporate Law,Dept 6 (Loans/Schemes/Opp/Winding),d6-a4-winding-up:BM,75,100,1,39,0,36,0,57,0,74,0,20,0,73,0,6/20,draft
+Clause Checker Drill,Prompt 5.10,clause-drill-caro2020,60,100,1,50,0,50,0,50,0,0,0,0,0,33,0,N/A,6 short 3-step cases
+Clause Checker Drill,Prompt 5.10,clause-drill-ethics,60,100,1,22,0,22,0,22,0,0,0,0,0,33,0,N/A,6 short 3-step cases
+Clause Checker Drill,Prompt 5.10,clause-drill-company,60,100,1,33,0,33,0,33,0,0,0,0,0,33,0,N/A,3 short 3-step cases
+Meeting Room,Prompt 5.10,mtg-s1-board-fs,70,100,1,23,0,33,0,45,0,38,0,18,0,25,0,N/A,board_meeting
+Meeting Room,Prompt 5.10,mtg-s2-agm,70,100,1,35,0,45,0,57,0,38,0,18,0,25,0,N/A,agm
+Meeting Room,Prompt 5.10,mtg-s3-req-egm,70,100,1,35,0,50,0,63,0,38,0,23,0,25,0,N/A,egm_requisitionists
+Meeting Room,Prompt 5.10,mtg-s4-id-meeting,70,100,1,60,0,40,0,53,0,38,0,13,0,25,0,N/A,id_meeting
+Meeting Room,Prompt 5.10,mtg-s5-audit-committee,70,100,1,35,0,50,0,63,0,38,0,23,0,25,0,N/A,audit_committee
+Meeting Room,Prompt 5.10,mtg-s6-debenture-holders,70,100,1,35,0,55,0,68,0,38,0,28,0,25,0,N/A,debenture_holders_meeting
+Meeting Room,Prompt 5.10,mtg-s7-statutory-trap,70,100,1,10,0,20,0,33,0,25,0,20,0,25,0,N/A,statutory_meeting
+Meeting Room,Prompt 5.10,mtg-s8-class-meeting,70,100,1,35,0,60,0,73,0,38,0,33,0,25,0,N/A,class_meeting
+Meeting Room,Prompt 5.10,mtg-s9-creditors-sec230,70,100,1,35,0,60,0,73,0,38,0,33,0,25,0,N/A,creditors_sec230
+Meeting Room,Prompt 5.10,mtg-s10-postal-ballot,70,100,1,35,0,45,0,57,0,38,0,33,0,25,0,N/A,postal_ballot
+Meeting Room,Prompt 5.10,mtg-s11-buyback-meeting,70,100,1,35,0,60,0,73,0,38,0,33,0,25,0,N/A,buyback_meeting
+Meeting Room,Prompt 5.10,mtg-s12-coc-meeting,70,100,1,35,0,60,0,73,0,38,0,33,0,25,0,N/A,coc_meeting

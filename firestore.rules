@@ -1,0 +1,296 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Hardened Global Helpers ─────────────────────────────────────────────
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isMasterEmailHash() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && hashing.sha256(request.auth.token.email.lower().toUtf8()).toHexString().lower() in [
+          'c6b85fb809fcb4208a5a8e4ce249805f25a6ddcba404ab93229c6d2c1ac45847',
+          'df6e154616a184d2f58c61c8a4727a84e23f233ed2d9bfc4d1a03dec6dcdd91c'
+        ];
+    }
+
+    function isAdmin() {
+      return isMasterEmailHash() || (
+        isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ── Validation Blueprints ───────────────────────────────────────────────
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'authProvider', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'authProvider', 'role', 'ageBand', 'consentAcceptedAt', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && (!('email' in request.auth.token) || !(request.auth.token.email is string) || data.email.lower() == request.auth.token.email.lower())
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500 && data.photoURL.matches('^https://.*')))
+        && data.authProvider is string && data.authProvider in ['google', 'password']
+        && data.role is string && data.role == 'student'
+        && (!('ageBand' in data) || (data.ageBand is string && data.ageBand in ['18_plus', 'under_18_guardian_consented']))
+        && (!('consentAcceptedAt' in data) || data.consentAcceptedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderPriceAndModules(planId, amountInr, billingInterval, modules) {
+      return planId == 'monthly-all-access'
+        && amountInr == 99
+        && billingInterval == 'month'
+        && modules is list
+        && modules.size() == 3
+        && modules.hasOnly(['audit', 'law', 'fm'])
+        && modules.hasAll(['audit', 'law', 'fm']);
+    }
+
+    function isValidPaymentOrder(data, userId, orderId) {
+      return data.keys().hasAll([
+          'orderId', 'uid', 'planId', 'planLabel', 'modulesUnlocked',
+          'amountInr', 'billingInterval', 'currency', 'method', 'paymentMode',
+          'status', 'reference', 'periodStart', 'periodEnd', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'orderId', 'uid', 'planId', 'planLabel', 'modulesUnlocked',
+          'amountInr', 'billingInterval', 'currency', 'method', 'paymentMode',
+          'status', 'reference', 'periodStart', 'periodEnd', 'createdAt'
+        ])
+        && data.orderId is string && data.orderId == orderId && isValidId(data.orderId) && data.orderId.size() >= 4
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && data.planId is string && data.planId in ['monthly-all-access']
+        && data.planLabel is string && data.planLabel.size() >= 1 && data.planLabel.size() <= 80
+        && data.amountInr is int
+        && data.billingInterval is string
+        && isValidOrderPriceAndModules(data.planId, data.amountInr, data.billingInterval, data.modulesUnlocked)
+        && data.currency is string && data.currency == 'INR'
+        && data.method is string && data.method in ['upi', 'card', 'netbanking', 'stripe_checkout', 'razorpay_checkout']
+        && data.paymentMode is string && data.paymentMode in ['razorpay', 'stripe', 'sandbox']
+        && (
+          (data.paymentMode == 'razorpay'
+            && data.method == 'razorpay_checkout'
+            && data.orderId.matches('^ord_rzp_[a-zA-Z0-9_]+$')
+            && data.reference.matches('^pay_[a-zA-Z0-9_]+$'))
+          || (data.paymentMode == 'stripe'
+            && data.method == 'stripe_checkout'
+            && data.orderId.matches('^ord_cs_[a-zA-Z0-9_]+$')
+            && data.reference.matches('^cs_[a-zA-Z0-9_]+$'))
+          || (data.paymentMode == 'sandbox'
+            && data.method in ['upi', 'card', 'netbanking']
+            && data.orderId.matches('^SUB-[A-Z0-9]+-[A-Z0-9]+$')
+            && data.reference.matches('^SBX-[A-Z0-9]+-[A-Z0-9]+$'))
+        )
+        && data.status is string && data.status == 'paid'
+        && data.reference is string && data.reference.size() >= 4 && data.reference.size() <= 128 && data.reference.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.periodStart is timestamp
+        && data.periodEnd is timestamp
+        && data.periodEnd > request.time
+        && data.periodEnd <= request.time + duration.value(31, 'd')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidEntitlement(data, userId, moduleId) {
+      return data.keys().hasAll(['uid', 'moduleId', 'planId', 'orderId', 'paymentMode', 'unlockedAt', 'expiresAt'])
+        && data.keys().hasOnly(['uid', 'moduleId', 'planId', 'orderId', 'paymentMode', 'unlockedAt', 'expiresAt'])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && data.moduleId is string && data.moduleId == moduleId && data.moduleId in ['audit', 'law', 'fm']
+        && data.planId is string && data.planId in ['monthly-all-access']
+        && data.orderId is string && data.orderId.size() >= 4 && isValidId(data.orderId)
+        && data.paymentMode is string && data.paymentMode in ['razorpay', 'stripe', 'sandbox']
+        && (
+          (data.paymentMode == 'razorpay' && data.orderId.matches('^ord_rzp_[a-zA-Z0-9_]+$'))
+          || (data.paymentMode == 'stripe' && data.orderId.matches('^ord_cs_[a-zA-Z0-9_]+$'))
+          || (data.paymentMode == 'sandbox' && data.orderId.matches('^SUB-[A-Z0-9]+-[A-Z0-9]+$'))
+        )
+        && data.unlockedAt is timestamp
+        && data.expiresAt is timestamp
+        && data.expiresAt > request.time
+        && data.expiresAt <= request.time + duration.value(31, 'd');
+    }
+
+    function orderGrantsModuleAfterWrite(userId, orderId, moduleId, planId, paymentMode, expiresAt) {
+      let orderPath = /databases/$(database)/documents/users/$(userId)/orders/$(orderId);
+      return existsAfter(orderPath)
+        && getAfter(orderPath).data.uid == userId
+        && getAfter(orderPath).data.status == 'paid'
+        && getAfter(orderPath).data.planId == planId
+        && getAfter(orderPath).data.paymentMode == paymentMode
+        && getAfter(orderPath).data.periodEnd == expiresAt
+        && moduleId in getAfter(orderPath).data.modulesUnlocked;
+    }
+
+    function isValidProgressSlot(data, userId, slotId) {
+      return data.keys().hasAll([
+          'uid', 'slotId', 'payloadJson', 'sizeBytes',
+          'clientUpdatedAtMs', 'schemaVersion', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'slotId', 'payloadJson', 'sizeBytes',
+          'clientUpdatedAtMs', 'schemaVersion', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && data.slotId is string && data.slotId == slotId
+        && data.slotId in ['audit-core', 'corp-ledger', 'fm-inter', 'fm-final', 'trophies-misc', 'mistakes']
+        && data.payloadJson is string && data.payloadJson.size() >= 2 && data.payloadJson.size() <= 600000
+        && data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 600000
+        && data.clientUpdatedAtMs is int && data.clientUpdatedAtMs >= 0
+        && data.schemaVersion is int && data.schemaVersion >= 1 && data.schemaVersion <= 10
+        && data.updatedAt is timestamp;
+    }
+
+    // ── Admin Role Markers (Read-only to self / admin; server-managed) ──────
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    // ── User Profiles (PII isolated to owner & verified admin) ──────────────
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'ageBand', 'consentAcceptedAt', 'updatedAt'])
+            && incoming().uid == existing().uid
+            && incoming().email == existing().email
+            && incoming().authProvider == existing().authProvider
+            && incoming().role == existing().role
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && (!('consentAcceptedAt' in incoming().diff(existing()).affectedKeys()) || incoming().consentAcceptedAt == request.time)
+          )
+        );
+
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      // ── Payment Orders (Immutable receipts once paid) ─────────────────────
+      match /orders/{orderId} {
+        allow get: if isValidId(userId) && isValidId(orderId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (
+          isAdmin() ||
+          (request.auth.uid == userId && resource.data.uid == request.auth.uid)
+        );
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(orderId)
+          && isValidPaymentOrder(incoming(), userId, orderId)
+          && incoming().periodStart == request.time
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        // Paid orders are immutable to clients; owners may erase only via DPDP account deletion
+        allow update: if isValidId(userId) && isValidId(orderId) && isAdmin();
+        allow delete: if isValidId(userId) && isValidId(orderId) && (isOwner(userId) || isAdmin());
+      }
+
+      // ── Module Entitlements (Atomic sync with backing monthly order) ──────
+      match /entitlements/{moduleId} {
+        allow get: if isValidId(userId) && isValidId(moduleId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (
+          isAdmin() ||
+          (request.auth.uid == userId && resource.data.uid == request.auth.uid)
+        );
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(moduleId)
+          && isValidEntitlement(incoming(), userId, moduleId)
+          && incoming().unlockedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && orderGrantsModuleAfterWrite(
+            userId,
+            incoming().orderId,
+            moduleId,
+            incoming().planId,
+            incoming().paymentMode,
+            incoming().expiresAt
+          );
+
+        allow update: if isValidId(userId) && isValidId(moduleId) && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && isValidEntitlement(incoming(), userId, moduleId)
+            && incoming().uid == existing().uid
+            && incoming().moduleId == existing().moduleId
+            && incoming().unlockedAt == request.time
+            && exists(/databases/$(database)/documents/users/$(userId))
+            && orderGrantsModuleAfterWrite(
+              userId,
+              incoming().orderId,
+              moduleId,
+              incoming().planId,
+              incoming().paymentMode,
+              incoming().expiresAt
+            )
+          )
+        );
+
+        allow delete: if isValidId(userId) && isValidId(moduleId) && (isOwner(userId) || isAdmin());
+      }
+
+      // ── Cloud Progress Sync Slots (Owner-isolated cross-device saves) ───────
+      match /progress/{slotId} {
+        allow get: if isValidId(userId) && isValidId(slotId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(slotId)
+          && isValidProgressSlot(incoming(), userId, slotId)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(slotId)
+          && isValidProgressSlot(incoming(), userId, slotId)
+          && incoming().uid == existing().uid
+          && incoming().slotId == existing().slotId
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isValidId(userId) && isValidId(slotId) && (isOwner(userId) || isAdmin());
+      }
+    }
+  }
+}

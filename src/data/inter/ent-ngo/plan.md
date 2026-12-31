@@ -1,0 +1,19 @@
+# NGO With Foreign Contributions Complete Audit (`ent-ngo`) — 4-Stage Campaign Plan
+
+## Client Background & Legal Framework (FY 2025–26, ₹ Lakhs)
+- **Entity:** *Aasha Rural Health Foundation* (rural maternal clinics & clean water; Society Reg. `SOC/BPL/14820`; FCRA Reg. `063160942`; Fictional). **Depth:** CA Inter (4 × 25m = 100m).
+-**Legal Framework:** State Societies Registration Act;**FCRA, 2010 & Amendment Act, 2020** —**Sec. 17** (SBI New Delhi designated FCRA account; zero local-account mixing),**Sec. 7** (sub-grant/transfer ban),**Sec. 8** (**20%** admin cap),**Form FC-4** (31 Dec due date);**Income-tax exemption** —**Form 10B** (mandatory with foreign contribution!); SA 250, SA 500, SA 501, SA 705.**Ask user:** which State Society Act, MHA FCRA Rules year, and Income-tax Act/year apply?
+
+## Balanced Draft Trial Balance (31 March 2026 — ₹360.00 L Dr. = Cr.)
+- **Debits:** Clinics, Ambulances & Pumps PPE (Net) `₹90 L` · FCRA SBI & Utilisation Bank `₹38 L` · Local Domestic Bank/Cash (incl. `₹14 L` commingled FC!) `₹28 L` · Advances & Receivables `₹24 L` · FC Direct Field Exp `₹90 L` · FC Admin Exp `₹30 L` · FC Sub-Grant (`Kiran Seva NGO`) `₹12 L` · Domestic Project/Admin Exp `₹48 L` = **`₹360.00 L`**.
+- **Credits:** FCRA Opening Fund `₹42 L` · Domestic Opening Fund `₹80 L` · Creditors `₹18 L` · Foreign Contributions Received `₹150 L` · FC Bank Interest `₹5 L` · Domestic Grants/Donations `₹65 L` = **`₹360.00 L`**.
+- **Draft Income:** `₹220.00 L` · **Draft Exp:** `₹180.00 L` · **Draft Surplus:** **`₹40.00 L`** · **Draft BS:** `₹180.00 L`.
+
+## Four Stages, Hidden Issues & Carried-Over Evidence
+1.**Stage 1 (`stage1.ts`) — FCRA Registration, Deeds & Bank Setup (25m):** `S1-EX-01`..`06` (FCRA/Society Reg. & Form 10B file, Draft TB `₹360 L`, Bank Mandate & Sweep Memo showing `₹8 L` legacy HDFC receipt + FC→Local sweep rule, Renewal tracker, FCRA/Tax Ref, water-bottle distractor).**Issue 1:** `₹8 L` foreign receipt missed designated SBI New Delhi account (Sec. 17) & auto-sweep rule hints at local-account mixing — launching Stages 2–3!**Calcs:** Draft Income**`₹220.00 L`**; Max 20% FC Admin**`₹30.00 L`**.
+2.**Stage 2 (`stage2.ts`) — Vouch Foreign Receipts, Sub-Grants & Admin (25m):** `S2-EX-01`..`06` (S1 bridge, Sub-Grant voucher**`₹12 L` to*Kiran Seva NGO***, Field-to-Admin reclassification**`₹6 L`**, FC Receipts schedule `₹150 L`, Sec. 7/8 Ref, vaccine-coolbox distractor).**Issue 2:** Prohibited**`₹12 L` Sec. 7 sub-grant** AND**`₹6 L` HO costs hidden in Direct Field** → True FC Admin =**`₹36.00 L` (`24.00%` — `₹6 L` OVER 20% cap!)**.**Calcs:** True FC Admin**`₹36.00 L`**; FC Admin %**`24.00%`**.
+3.**Stage 3 (`stage3.ts`) — Utilisation & FC-Funded Assets (25m):** `S3-EX-01`..`06` (S1–2 bridge, FC→Local Bank Sweep Trace exposing**`₹14 L` commingled FC** [`₹9 L` spent + `₹5 L` in Local Bank!], PPE Register exposing**`₹20 L` FC assets** mislabelled Domestic +**`₹4 L` missing solar pump**, Bank confirmation, Sec. 17/AS 10 Ref, clinic-broom distractor).**Issue 3 (Core Twist!):****`₹14.00 L` FC money routed/used via Local Account** (Sec. 17 breach!) +**`₹4.00 L` solar-pump write-off** → PPE `₹86 L`, Adjusted Surplus**`₹36.00 L`**.**Calcs:** Commingled FC**`₹14.00 L`**; Adjusted Surplus**`₹36.00 L`**.
+4.**Stage 4 (`stage4.ts`) — Local-Account Mixing & Compliance Report (25m):** `S4-EX-01`..`06` (Adjusted BS**`₹176.00 L`**, 11 Apr "Bridge Loan" memo, Director email demanding clean FC-4 & Form 10B, SA 705/FC-4 Ref, Report & Memo Template, stationery distractor).**Issue 4:** Retrospective "bridge loan" memo rejected — Sec. 17 mixing uncured!**Calcs:** Adjusted BS**`₹176.00 L`**; Excess FC Admin**`₹6.00 L`**.
+
+## Final Report Type
+**SA 705 Modified Audit Report + FCRA Form FC-4 / Form 10B Compliance Memo** (`₹14 L` local mixing + `₹8 L` non-SBI receipt, `₹12 L` Sec. 7 sub-grant, `₹36 L` /**`24%`** admin [`₹6 L` excess], `₹20 L` FC asset misclass, `₹4 L` solar-pump loss & disclosures).

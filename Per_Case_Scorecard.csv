@@ -1,0 +1,155 @@
+group,id,mode,passMark,exhibits,decisions,calcs,planMin,longestIsCorrectPct,perfectScore,perfectPassed,randomAvg,randomPassRate,longestScore,longestPassed,exploitScore,exploitPassed,exploitWrittenPts,keywordsScore,keywordsPassed,zeroCalcScore,zeroCalcPassed,calcScore,calcGatePassed,passed,flagAllScore,flagAllPassed,wrongCiteScore,wrongCitePassed
+Final case,bank-regulatory-gauntlet,final,50,9,5,4,60,100,70,1,13,0,15,0,33,0,0,46,0,50,0,0,0,0,19,0,45,0
+Final case,cyber-heist,final,50,7,5,4,60,100,70,1,11,0,16,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,engagement-classifier,final,50,8,5,4,25,100,70,1,12,0,13,0,34,0,0,46,0,50,0,0,0,0,19,0,45,0
+Final case,ethical-tribunal,final,50,8,4,4,42,100,70,1,13,0,13,0,29,0,0,42,0,50,0,0,0,0,19,0,45,0
+Final case,grand-finale,final,50,8,5,5,60,100,70,1,13,0,20,0,34,0,0,47,0,50,0,0,0,0,19,0,45,0
+Final case,greenwash-inc,final,50,7,5,4,42,100,70,1,13,0,25,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,group-consolidation-puppet-master,final,50,8,5,4,60,100,70,1,11,0,15,0,29,0,0,42,0,50,0,0,0,0,19,0,45,0
+Final case,internal-audit-shield,final,50,8,5,4,42,100,70,1,11,0,10,0,31,0,0,44,0,50,0,0,0,0,19,0,45,0
+Final case,kaveri-finance,final,50,8,5,5,60,100,70,1,12,0,20,0,37,0,0,50,0,50,0,0,0,0,19,0,45,0
+Final case,kaveri-group,final,50,8,5,5,60,100,70,1,14,0,5,0,27,0,0,40,0,50,0,0,0,0,19,0,45,0
+Final case,ma-detective-forensic,final,50,8,5,4,60,100,70,1,14,0,10,0,32,0,0,45,0,50,0,0,0,0,19,0,45,0
+Final case,ministry-infrastructure,final,50,8,5,5,42,100,70,1,12,0,20,0,31,0,0,44,0,50,0,0,0,0,19,0,45,0
+Final case,pfi-startup-pitch,final,50,8,5,4,42,100,70,1,12,0,19,0,36,0,0,49,0,50,0,0,0,0,19,0,45,0
+Final case,project-mirage,final,50,8,5,4,60,100,70,1,13,0,15,0,34,0,0,47,0,50,0,0,0,0,19,0,45,0
+Final case,psu-cag-tribunal,final,50,8,5,4,42,100,70,1,10,0,10,0,29,0,0,42,0,50,0,0,0,0,19,0,45,0
+Final case,risk-command-center,final,50,7,5,3,42,100,70,1,14,0,15,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa200-ultimatum,final,50,7,5,4,25,100,70,1,13,0,15,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa210-ultimatum,final,50,7,5,4,25,100,70,1,13,0,10,0,33,0,0,46,0,50,0,0,0,0,18,0,45,0
+Final case,sa220-eqcr-veto,final,50,7,5,4,25,100,70,1,14,0,10,0,33,0,0,46,0,50,0,0,0,0,18,0,45,0
+Final case,sa230-assembly-trap,final,50,7,5,4,25,100,70,1,12,0,25,0,39,0,0,52,0,50,0,0,0,0,18,0,45,0
+Final case,sa240-whistleblower,final,50,7,5,4,60,100,70,1,14,0,19,0,36,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa250-environmental,final,50,7,5,4,42,100,70,1,14,0,21,0,38,0,0,50,0,50,0,0,0,0,18,0,45,0
+Final case,sa265-control-glitch,final,50,7,5,4,42,100,70,1,14,0,10,0,33,0,0,46,0,50,0,0,0,0,18,0,45,0
+Final case,sa299-shared-liability,final,50,8,4,4,42,100,70,1,14,0,6,0,34,0,0,47,0,50,0,0,0,0,19,0,45,0
+Final case,sa300-master-strategy,final,50,7,5,4,42,100,70,1,14,0,25,0,39,0,0,52,0,50,0,0,0,0,18,0,45,0
+Final case,sa315-it-matrix,final,50,7,5,4,60,100,70,1,12,0,25,0,36,0,0,49,0,50,0,0,0,0,18,0,45,0
+Final case,sa320-materiality-cockpit,final,50,7,5,4,42,100,70,1,13,0,15,0,33,0,0,46,0,50,0,0,0,0,18,0,45,0
+Final case,sa330-response-engine,final,50,7,5,4,42,100,70,1,12,0,13,0,37,0,0,50,0,50,0,0,0,0,18,0,45,0
+Final case,sa402-cloud-server,final,50,7,5,4,42,100,70,1,12,0,25,0,33,0,0,45,0,50,0,0,0,0,18,0,45,0
+Final case,sa402-subservice-trap,final,50,7,5,4,42,100,70,1,14,0,19,0,32,0,0,45,0,50,0,0,0,0,18,0,45,0
+Final case,sa450-qualitative-trap,final,50,7,5,4,60,100,70,1,13,0,20,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa500-evidence-locker,final,50,7,5,4,42,100,70,1,11,0,20,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa501-legal-showdown,final,50,7,5,4,42,100,70,1,12,0,14,0,38,0,0,51,0,50,0,0,0,0,18,0,45,0
+Final case,sa505-authenticity-lab,final,50,7,5,4,42,100,70,1,11,0,15,0,36,0,0,49,0,50,0,0,0,0,18,0,45,0
+Final case,sa510-successors-dilemma,final,50,7,5,4,42,100,70,1,15,0,25,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa520-data-anomaly,final,50,7,5,4,42,100,70,1,13,0,12,0,32,0,0,45,0,50,0,0,0,0,18,0,45,0
+Final case,sa530-statistical-auditor,final,50,7,5,3,42,100,70,1,12,0,15,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa540-range-reasonableness,final,50,7,5,3,60,100,70,1,14,0,20,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa550-shell-game,final,50,7,5,3,60,100,70,1,14,0,21,0,36,0,0,49,0,50,0,0,0,0,18,0,45,0
+Final case,sa560-post-report-discovery,final,50,7,5,3,42,100,70,1,15,0,19,0,31,0,0,44,0,50,0,0,0,0,18,0,45,0
+Final case,sa570-final-countdown,final,50,8,5,5,60,100,70,1,14,0,15,0,34,0,0,47,0,50,0,0,0,0,19,0,45,0
+Final case,sa580-the-standoff,final,50,7,4,4,25,100,70,1,13,0,25,0,37,0,0,50,0,50,0,0,0,0,18,0,45,0
+Final case,sa600-puppet-master,final,50,8,5,5,42,100,70,1,12,0,10,0,31,0,0,44,0,50,0,0,0,0,19,0,45,0
+Final case,sa610-inside-job,final,50,7,5,3,42,100,70,1,13,0,15,0,38,0,0,51,0,50,0,0,0,0,18,0,45,0
+Final case,sa620-expert-clash,final,50,7,5,3,42,100,70,1,12,0,15,0,35,0,0,48,0,50,0,0,0,0,18,0,45,0
+Final case,sa700-final-draft,final,50,7,5,3,42,100,70,1,12,0,25,0,33,0,0,46,0,50,0,0,0,0,18,0,45,0
+Final case,sa701-kam-architect,final,50,7,5,3,42,40,70,1,12,0,5,0,23,0,0,36,0,50,0,0,0,0,18,0,45,0
+Final case,sa705-triage-matrix,final,50,10,5,3,25,80,70,1,12,0,5,0,28,0,0,41,0,50,0,0,0,0,20,0,45,0
+Final case,sa706-placement-puzzle,final,50,8,5,3,25,80,70,1,11,0,15,0,29,0,0,42,0,50,0,0,0,0,19,0,45,0
+Final case,sa710-time-traveler,final,50,8,5,3,25,100,70,1,13,0,15,0,31,0,0,44,0,50,0,0,0,0,19,0,45,0
+Final case,sa720-glossy-annual-report,final,50,7,5,3,42,100,70,1,12,0,10,0,31,0,0,44,0,50,0,0,0,0,18,0,45,0
+Final case,sa800-bespoke-audit,final,50,7,5,3,25,100,70,1,12,0,10,0,33,0,0,46,0,50,0,0,0,0,18,0,45,0
+Final case,sa805-element-audit,final,50,8,5,3,25,100,70,1,13,0,19,0,33,0,0,46,0,50,0,0,0,0,19,0,45,0
+Final case,sa810-executive-summary,final,50,7,5,3,25,100,70,1,15,0,15,0,37,0,0,50,0,50,0,0,0,0,18,0,45,0
+Final case,sae-assurance-lab,final,50,9,6,5,60,100,70,1,10,0,13,0,30,0,0,42,0,50,0,0,0,0,19,0,45,0
+Final case,sqc1-crisis,final,50,8,5,5,42,100,70,1,13,0,20,0,37,0,0,50,0,50,0,0,0,0,19,0,45,0
+Final case,sqc1-tribunal,final,50,8,5,5,42,100,70,1,14,0,5,0,36,0,0,49,0,50,0,0,0,0,19,0,45,0
+Final case,sre-review-lab,final,50,8,5,5,42,100,70,1,13,0,10,0,29,0,0,42,0,50,0,0,0,0,19,0,45,0
+Final case,srs-no-assurance,final,50,8,5,4,25,100,70,1,13,0,25,0,34,0,0,46,0,50,0,0,0,0,19,0,45,0
+Inter other,clause-checker-company-pack,inter,50,6,4,4,42,100,75,1,16,0,17,0,39,0,0,50,0,55,0,0,0,0,25,0,50,0
+Inter other,clause-checker-ethics-pack,inter,50,6,4,4,42,0,75,1,12,0,0,0,20,0,0,31,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa200,inter,50,6,4,3,25,100,75,1,13,0,18,0,36,0,0,47,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa220,inter,50,6,4,3,25,50,75,1,15,0,13,0,28,0,0,39,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa265,inter,50,6,4,3,25,100,75,1,14,0,18,0,38,0,0,49,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa300,inter,50,6,4,3,42,75,75,1,13,0,15,0,38,0,0,49,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa500,inter,50,6,4,3,25,100,75,1,12,0,18,0,33,0,0,44,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa510,inter,50,6,4,3,42,100,75,1,14,0,25,0,34,0,0,45,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa520,inter,50,6,4,3,42,100,75,1,15,0,15,0,33,0,0,44,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa530,inter,50,6,4,3,42,100,75,1,16,0,13,0,38,0,0,49,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa610,inter,50,6,4,3,25,100,75,1,14,0,10,0,33,0,0,44,0,55,0,0,0,0,20,0,50,0
+Inter core case,core-sa701,inter,50,8,5,4,42,100,75,1,14,0,17,0,40,0,0,50,0,55,0,0,0,0,23,0,50,0
+Entity audit stage,ent-bank-stage-1,inter,50,6,3,2,25,100,75,1,11,0,0,0,31,0,0,41,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-bank-stage-2,inter,50,6,3,2,25,100,75,1,16,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-bank-stage-3,inter,50,6,3,2,25,100,75,1,16,0,0,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-bank-stage-4,inter,50,6,3,2,25,100,75,1,14,0,8,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-cinema-stage-1,inter,50,6,3,2,25,100,75,1,14,0,8,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-cinema-stage-2,inter,50,6,3,2,25,100,75,1,14,0,8,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-cinema-stage-3,inter,50,6,3,2,25,100,75,1,14,0,8,0,28,0,0,38,0,55,0,0,0,0,20,0,50,0
+Entity audit stage,ent-cinema-stage-4,inter,50,6,3,2,25,100,75,1,15,0,8,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-club-stage-1,inter,50,6,3,2,25,100,75,1,16,0,17,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-club-stage-2,inter,50,6,3,2,25,100,75,1,12,0,9,0,34,0,0,44,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-club-stage-3,inter,50,6,3,2,25,100,75,1,16,0,0,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-club-stage-4,inter,50,6,3,2,25,100,75,1,14,0,8,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-coop-stage-1,inter,50,6,3,2,25,100,75,1,16,0,17,0,44,0,0,54,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-coop-stage-2,inter,50,6,3,2,25,100,75,1,15,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-coop-stage-3,inter,50,6,3,2,25,100,75,1,17,0,0,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-coop-stage-4,inter,50,6,3,2,25,100,75,1,15,0,8,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-firm-stage-1,inter,50,6,3,2,25,100,75,1,14,0,10,0,38,0,0,48,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-firm-stage-2,inter,50,6,3,2,25,100,75,1,16,0,15,0,37,0,0,47,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-firm-stage-3,inter,50,6,3,2,25,100,75,1,14,0,10,0,42,0,0,52,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-firm-stage-4,inter,50,6,3,2,25,100,75,1,17,0,7,0,38,0,0,48,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-govt-stage-1,inter,50,6,3,2,25,100,75,1,15,0,8,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-govt-stage-2,inter,50,6,3,2,25,100,75,1,18,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-govt-stage-3,inter,50,6,3,2,25,100,75,1,15,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-govt-stage-4,inter,50,6,3,2,25,100,75,1,16,0,8,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hospital-stage-1,inter,50,6,3,2,25,100,75,1,16,0,0,0,31,0,0,41,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hospital-stage-2,inter,50,6,3,2,25,100,75,1,15,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hospital-stage-3,inter,50,6,3,2,25,100,75,1,16,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hospital-stage-4,inter,50,6,3,2,25,100,75,1,14,0,8,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hotel-stage-1,inter,50,6,3,2,25,100,75,1,15,0,0,0,31,0,0,41,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hotel-stage-2,inter,50,6,3,2,25,100,75,1,14,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hotel-stage-3,inter,50,6,3,2,25,100,75,1,12,0,0,0,31,0,0,41,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hotel-stage-4,inter,50,6,3,2,25,100,75,1,17,0,8,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hp-stage-1,inter,50,6,3,2,25,100,75,1,17,0,8,0,31,0,0,41,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hp-stage-2,inter,50,6,3,2,25,100,75,1,16,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hp-stage-3,inter,50,6,3,2,25,100,75,1,17,0,0,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-hp-stage-4,inter,50,6,3,2,25,100,75,1,17,0,8,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-llp-stage-1,inter,50,6,3,2,25,100,75,1,15,0,25,0,38,0,0,48,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-llp-stage-2,inter,50,6,3,2,25,100,75,1,15,0,10,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-llp-stage-3,inter,50,6,3,2,25,100,75,1,19,0,0,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-llp-stage-4,inter,50,6,3,2,25,100,75,1,17,0,17,0,42,0,0,52,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-local-stage-1,inter,50,6,3,2,25,100,75,1,18,0,25,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-local-stage-2,inter,50,6,3,2,25,100,75,1,13,0,0,0,31,0,0,41,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-local-stage-3,inter,50,6,3,2,25,100,75,1,18,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-local-stage-4,inter,50,6,3,2,25,100,75,1,15,0,8,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-mscs-stage-1,inter,50,6,3,2,25,100,75,1,17,0,8,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-mscs-stage-2,inter,50,6,3,2,25,100,75,1,14,0,0,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-mscs-stage-3,inter,50,6,3,2,25,100,75,1,16,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-mscs-stage-4,inter,50,6,3,2,25,100,75,1,16,0,8,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-ngo-stage-1,inter,50,6,3,2,25,100,75,1,14,0,8,0,28,0,0,38,0,55,0,0,0,0,20,0,50,0
+Entity audit stage,ent-ngo-stage-2,inter,50,6,3,2,25,100,75,1,17,0,0,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-ngo-stage-3,inter,50,6,3,2,25,100,75,1,18,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-ngo-stage-4,inter,50,6,3,2,25,100,75,1,15,0,8,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-school-stage-1,inter,50,6,3,2,25,100,75,1,18,0,17,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-school-stage-2,inter,50,6,3,2,25,100,75,1,18,0,0,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-school-stage-3,inter,50,6,3,2,25,100,75,1,16,0,0,0,30,0,0,40,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-school-stage-4,inter,50,6,3,2,25,100,75,1,16,0,8,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-society-stage-1,inter,50,6,3,2,25,100,75,1,19,0,17,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-society-stage-2,inter,50,6,3,2,25,100,75,1,10,0,8,0,31,0,0,41,0,55,0,0,0,0,20,0,50,0
+Entity audit stage,ent-society-stage-3,inter,50,6,3,2,25,100,75,1,12,0,8,0,31,0,0,41,0,55,0,0,0,0,20,0,50,0
+Entity audit stage,ent-society-stage-4,inter,50,6,3,2,25,100,75,1,17,0,8,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-sole-stage-1,inter,50,6,3,2,25,100,75,1,16,0,17,0,42,0,0,52,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-sole-stage-2,inter,50,6,3,2,25,100,75,1,17,0,8,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-sole-stage-3,inter,50,6,3,2,25,100,75,1,14,0,0,0,30,0,0,40,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-sole-stage-4,inter,50,6,3,2,25,100,75,1,16,0,9,0,39,0,0,49,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-trust-stage-1,inter,50,6,3,2,25,100,75,1,15,0,17,0,34,0,0,44,0,55,0,0,0,0,20,0,50,0
+Entity audit stage,ent-trust-stage-2,inter,50,6,3,2,25,100,75,1,15,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-trust-stage-3,inter,50,6,3,2,25,100,75,1,14,0,0,0,33,0,0,43,0,55,0,0,0,0,25,0,50,0
+Entity audit stage,ent-trust-stage-4,inter,50,6,3,2,25,100,75,1,14,0,8,0,36,0,0,46,0,55,0,0,0,0,25,0,50,0
+Inter gap case,gap-bank-branch,inter,50,8,4,3,35,100,75,1,17,0,8,0,36,0,0,46,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-companies-act,inter,50,8,4,3,35,100,75,1,14,0,11,0,36,0,0,46,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-ethics,inter,50,8,4,3,35,100,75,1,16,0,20,0,40,0,0,50,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-ifc,inter,50,8,4,3,35,100,75,1,10,0,5,0,34,0,0,44,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa240,inter,50,8,4,3,35,100,75,1,15,0,14,0,36,0,0,46,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa250,inter,50,8,4,3,35,100,75,1,15,0,18,0,35,0,0,45,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa260,inter,50,8,4,3,35,100,75,1,12,0,11,0,35,0,0,45,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa315,inter,50,8,4,3,35,100,75,1,14,0,11,0,37,0,0,47,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa540,inter,50,8,4,3,35,100,75,1,15,0,13,0,38,0,0,48,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa620,inter,50,8,4,3,35,100,75,1,14,0,5,0,36,0,0,46,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa705,inter,50,8,4,3,35,100,75,1,14,0,18,0,39,0,0,49,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa706,inter,50,8,4,3,35,100,75,1,15,0,13,0,34,0,0,44,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa710,inter,50,8,4,3,35,100,75,1,16,0,13,0,36,0,0,46,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-sa720,inter,50,8,4,3,35,100,75,1,16,0,8,0,34,0,0,44,0,55,0,0,0,0,23,0,50,0
+Inter gap case,gap-verification,inter,50,8,4,3,35,100,75,1,14,0,25,0,41,0,0,51,0,55,0,0,0,0,23,0,50,0
